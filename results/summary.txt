@@ -1,0 +1,159 @@
+clean size 10947
+[main] word C=10 done (9s)
+[main] word+collapse C=3 done (19s)
+[main] word+dictionary C=3 done (28s)
+[main] word+learned C=10 done (43s)
+[main] char C=3 done (75s)
+[main] char+dictionary C=10 done (112s)
+
+== MAIN (split seed 42) ==
+        setting  C    p     f1  f1_std
+           word 10 0.00 0.8063  0.0000
+           word 10 0.25 0.7888  0.0063
+           word 10 0.50 0.7629  0.0115
+           word 10 0.75 0.7264  0.0052
+  word+collapse  3 0.00 0.8146  0.0000
+  word+collapse  3 0.25 0.8138  0.0027
+  word+collapse  3 0.50 0.8045  0.0042
+  word+collapse  3 0.75 0.8064  0.0033
+word+dictionary  3 0.00 0.8182  0.0000
+word+dictionary  3 0.25 0.8181  0.0036
+word+dictionary  3 0.50 0.8086  0.0039
+word+dictionary  3 0.75 0.8109  0.0034
+   word+learned 10 0.00 0.8136  0.0000
+   word+learned 10 0.25 0.8129  0.0051
+   word+learned 10 0.50 0.8113  0.0040
+   word+learned 10 0.75 0.8149  0.0071
+           char  3 0.00 0.8309  0.0000
+           char  3 0.25 0.8177  0.0038
+           char  3 0.50 0.8077  0.0016
+           char  3 0.75 0.7955  0.0054
+char+dictionary 10 0.00 0.8189  0.0000
+char+dictionary 10 0.25 0.8132  0.0022
+char+dictionary 10 0.50 0.8070  0.0040
+char+dictionary 10 0.75 0.8040  0.0027
+
+== BOOTSTRAP 95% CI (1000 resamples) ==
+        setting  f1_p0  p0_lo  p0_hi    drop  drop_lo  drop_hi
+           word 0.8063 0.7824 0.8283 -0.0800  -0.1007  -0.0586
+  word+collapse 0.8146 0.7926 0.8370 -0.0082  -0.0194   0.0033
+word+dictionary 0.8182 0.7963 0.8401 -0.0073  -0.0177   0.0032
+   word+learned 0.8136 0.7899 0.8355  0.0013  -0.0101   0.0117
+           char 0.8309 0.8081 0.8520 -0.0354  -0.0535  -0.0191
+char+dictionary 0.8189 0.7941 0.8419 -0.0150  -0.0265  -0.0027
+
+== PAIRED BOOTSTRAP DIFFERENCES (a - b) ==
+              a             b    p    diff      lo     hi
+   word+learned          word 0.00  0.0073 -0.0119 0.0250
+   word+learned          word 0.75  0.0886  0.0673 0.1087
+word+dictionary          word 0.00  0.0119 -0.0037 0.0275
+word+dictionary          word 0.75  0.0845  0.0671 0.1034
+           char          word 0.00  0.0246  0.0045 0.0436
+           char          word 0.75  0.0691  0.0509 0.0882
+   word+learned          char 0.00 -0.0173 -0.0365 0.0028
+   word+learned          char 0.75  0.0194  0.0003 0.0397
+  word+collapse          word 0.00  0.0082 -0.0067 0.0238
+  word+collapse          word 0.75  0.0800  0.0622 0.0987
+   word+learned word+collapse 0.00 -0.0009 -0.0173 0.0147
+   word+learned word+collapse 0.75  0.0086 -0.0048 0.0217
+
+== FRACTION OF TEST TOKENS CHANGED ==
+   p  tokens_changed
+0.25          0.1520
+0.50          0.3032
+0.75          0.4554
+
+== RESTORATION RATE (normalized perturbed token == normalized original) ==
+normalizer       collapse  dictionary  learned
+p    rule_group                               
+0.25 all            0.673       0.718    0.746
+     consonant      0.003       0.003    0.323
+     vowel          0.726       0.741    0.792
+     word           0.102       0.785    0.143
+0.50 all            0.669       0.712    0.744
+     consonant      0.003       0.003    0.284
+     vowel          0.724       0.735    0.792
+     word           0.099       0.747    0.142
+0.75 all            0.669       0.713    0.744
+     consonant      0.002       0.002    0.300
+     vowel          0.724       0.736    0.793
+     word           0.100       0.758    0.144
+   p rule_group     n
+0.25  consonant   132
+0.25        all  4021
+0.25      vowel  3700
+0.25       word   188
+0.50  consonant   260
+0.50        all  8022
+0.50      vowel  7365
+0.50       word   397
+0.75      vowel 11037
+0.75        all 12048
+0.75       word   621
+0.75  consonant   389
+
+learned normalizer rewrites 0.0884 of clean test tokens beyond letter-collapsing
+learned mappings of dictionary variants: {'kia': 'kia', 'nhi': 'nhi', 'hy': 'hy', 'hay': 'hay', 'achha': 'acha', 'accha': 'acha', 'bohot': 'bohot', 'ziada': 'ziada', 'kiun': 'kiun', 'nahin': 'nahin', 'nai': 'nai'}
+in train vocab (freq>=3): {'kia': True, 'nhi': True, 'hy': True, 'hay': True, 'achha': True, 'accha': True, 'bohot': True, 'ziada': True, 'kiun': True, 'nahin': True, 'nai': True}
+[multiseed] seed 42 done (230s)
+[multiseed] seed 1 done (341s)
+[multiseed] seed 2 done (452s)
+[multiseed] seed 3 done (562s)
+[multiseed] seed 4 done (678s)
+
+== MULTI-SEED (5 splits): mean/std across splits ==
+        setting    p   mean    std    min    max
+           char 0.00 0.8304 0.0113 0.8164 0.8465
+           char 0.25 0.8229 0.0078 0.8167 0.8332
+           char 0.50 0.8078 0.0100 0.7978 0.8222
+           char 0.75 0.7984 0.0097 0.7845 0.8094
+char+dictionary 0.00 0.8243 0.0048 0.8189 0.8318
+char+dictionary 0.25 0.8231 0.0062 0.8132 0.8290
+char+dictionary 0.50 0.8214 0.0089 0.8070 0.8299
+char+dictionary 0.75 0.8197 0.0092 0.8040 0.8283
+           word 0.00 0.8129 0.0101 0.7999 0.8237
+           word 0.25 0.7925 0.0087 0.7803 0.8036
+           word 0.50 0.7668 0.0068 0.7588 0.7767
+           word 0.75 0.7322 0.0118 0.7254 0.7530
+  word+collapse 0.00 0.8173 0.0095 0.8063 0.8301
+  word+collapse 0.25 0.8143 0.0096 0.8043 0.8272
+  word+collapse 0.50 0.8106 0.0106 0.8019 0.8233
+  word+collapse 0.75 0.8071 0.0092 0.7963 0.8174
+word+dictionary 0.00 0.8197 0.0099 0.8054 0.8328
+word+dictionary 0.25 0.8170 0.0102 0.8021 0.8300
+word+dictionary 0.50 0.8133 0.0111 0.8006 0.8291
+word+dictionary 0.75 0.8094 0.0109 0.7977 0.8265
+   word+learned 0.00 0.8233 0.0102 0.8108 0.8329
+   word+learned 0.25 0.8203 0.0065 0.8129 0.8267
+   word+learned 0.50 0.8157 0.0080 0.8053 0.8263
+   word+learned 0.75 0.8155 0.0051 0.8093 0.8231
+
+== MULTI-SEED drop p0 -> p0.75 ==
+                   mean     std     min     max
+setting                                        
+char            -0.0320  0.0079 -0.0392 -0.0197
+char+dictionary -0.0046  0.0075 -0.0150  0.0027
+word            -0.0807  0.0097 -0.0930 -0.0688
+word+collapse   -0.0101  0.0047 -0.0155 -0.0060
+word+dictionary -0.0103  0.0045 -0.0157 -0.0062
+word+learned    -0.0078  0.0082 -0.0169  0.0013
+
+RUSA-19 unanimous pos/neg: 5331; after dedup and overlap removal: 3501 (pos 1938, neg 1563)
+
+== EXTERNAL TEST: RUSA-19 ==
+        setting  C     f1     lo     hi
+           word 10 0.8550 0.8440 0.8671
+  word+collapse  3 0.8651 0.8541 0.8758
+word+dictionary  3 0.8649 0.8533 0.8757
+   word+learned 10 0.8621 0.8508 0.8737
+           char  3 0.8660 0.8552 0.8769
+char+dictionary 10 0.8600 0.8483 0.8722
+
+== RUSA-19 token OOV rate vs training vocabulary ==
+normalization  oov_rate
+         none    0.1350
+     collapse    0.1220
+   dictionary    0.1220
+      learned    0.0387
+
+total time 693s

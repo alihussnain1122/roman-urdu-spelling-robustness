@@ -1,0 +1,15 @@
+# downloaded datasets (fetch with: python src/download_data.py)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
