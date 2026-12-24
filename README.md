@@ -21,7 +21,7 @@ Key findings (macro-F1; split seed 42 unless noted):
 
 - At p = 0.75 (45.5% of test tokens changed), the word model loses about 8 points and the character model about 3.5.
 - All three normalizers remove almost the whole simulated drop. However, 92% of simulated edits are vowel alternations, and letter collapsing alone undoes most of them.
-- On natural text (RUSA-19), all configurations fall within overlapping confidence intervals, even though the learned normalizer cuts the out-of-vocabulary rate from 13.5% to 3.9%.
+- On natural text (RUSA-19), letter collapsing, the dictionary and character n-grams improve on the word-level model by only about 1 macro-F1 point; the learned normalizer shows no significant gain, even though it cuts the out-of-vocabulary rate from 13.5% to 3.9%.
 
 All tables are in [results/tables.md](results/tables.md); figures are in [figures/](figures/).
 
