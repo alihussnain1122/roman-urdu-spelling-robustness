@@ -42,7 +42,7 @@ All tables are in [results/tables.md](results/tables.md); figures are in [figure
 
 ## Reproducing the results
 
-Requires Python 3.10+ (results were produced with Python 3.14.4).
+Requires Python 3.10+ (results were produced with Python 3.14.4, 3.12.3).
 
 ```bash
 pip install -r requirements.txt
