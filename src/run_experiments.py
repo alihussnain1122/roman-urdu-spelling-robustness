@@ -299,6 +299,18 @@ for name, (kind, f) in CFG.items():
 ext = pd.DataFrame(ext_rows); ext.to_csv(os.path.join(OUT, "external_rusa19.csv"), index=False)
 log("\n== EXTERNAL TEST: RUSA-19 =="); log(ext.round(4).to_string(index=False))
 
+# paired bootstrap on RUSA-19 (same resampled sentences for both models)
+ext_preds = {n: MODELS[n][0].predict(ru["text"].map(CFG[n][1])) for n in CFG}
+ext_pairs = []
+for a, b in [("word+collapse", "word"), ("word+dictionary", "word"), ("word+learned", "word"),
+             ("word+learned", "word+collapse"), ("char", "word"), ("char+dictionary", "char")]:
+    d = mf1_rows(yr[bidx], ext_preds[a][bidx]) - mf1_rows(yr[bidx], ext_preds[b][bidx])
+    ext_pairs.append(dict(a=a, b=b, diff=mf1(yr, ext_preds[a]) - mf1(yr, ext_preds[b]),
+                          lo=np.percentile(d, 2.5), hi=np.percentile(d, 97.5)))
+ext_pairs = pd.DataFrame(ext_pairs)
+ext_pairs.to_csv(os.path.join(OUT, "external_paired_rusa19.csv"), index=False)
+log("\n== RUSA-19 PAIRED BOOTSTRAP (a - b) =="); log(ext_pairs.round(4).to_string(index=False))
+
 # OOV rate of RUSA-19 tokens w.r.t. training vocabulary, before and after normalization
 def oov(fn):
     vocab = set(t for s in train["text"].map(fn) for t in s.split())
