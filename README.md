@@ -3,7 +3,7 @@
 Code, results and paper for a controlled robustness study of Roman Urdu sentiment classification under spelling variation (e.g. *kia / kya*, *nahi / nhi / nahin*, *acha / achha / accha*).
 
 **Paper:** [paper/paper.pdf](paper/paper.pdf)
-
+**Preprint:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25605349.svg)](https://doi.org/10.5281/zenodo.25605349)
 ## Summary
 
 Models are trained on clean text, and only the test set is rewritten by a rule-based spelling-variation simulator at perturbation levels p = 0, 0.25, 0.5 and 0.75. We compare word-level and character-level TF-IDF + logistic regression classifiers, with and without three normalizers: letter collapsing, a hand-written dictionary and a normalizer learned from the training vocabulary. We then test the same models on a second, naturally written corpus.
@@ -63,13 +63,14 @@ The datasets are not stored in this repository; `src/download_data.py` downloads
 
 ## Citation
 
-```bibtex
 @misc{hussnain2026romanurdu,
-  title  = {How Much Does Spelling Variation Hurt Roman Urdu Sentiment Classifiers? A Controlled Robustness Study},
-  author = {Hussnain, Ali},
-  year   = {2026},
-  note   = {University of Engineering and Technology, Lahore},
-  url    = {https://github.com/alihussnain1122/roman-urdu-spelling-robustness}
+  title     = {How Much Does Spelling Variation Hurt Roman Urdu Sentiment Classifiers? A Controlled Robustness Study},
+  author    = {Hussnain, Ali},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25605349},
+  url       = {https://doi.org/10.5281/zenodo.25605349},
+  note      = {Preprint}
 }
 ```
 
